@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แอปตรวจสอบท่าออกกำลังกาย</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Mediapipe Pose -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+  <!-- Mediapipe Drawing Utils (สำหรับวาดจุด/เส้น landmark) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <!-- Mediapipe Camera Utils -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <noscript>
+    <div style="color: red; font-weight: bold; padding: 20px; text-align: center;">
+       กรุณาเปิดใช้งาน JavaScript เพื่อใช้งานแอปตรวจสอบท่าออกกำลังกาย
+    </div>
+  </noscript>
+
+  <div class="video-container">
+    <!-- วิดีโอจากกล้อง -->
+    <video id="input_video" autoplay playsinline></video>
+    <!-- Canvas สำหรับวาดจุด landmark -->
+    <canvas id="output_canvas" width="1280" height="720"></canvas>
+
+    <!-- ตัวนับจำนวน (ใช้กับ squat, pushup, bicep curl ได้) -->
+    <div id="count-display">Count: 0</div>
+    <!-- ฟีดแบคบอกว่าถูก/ผิด -->
+    <div id="feedback-display"></div>
+    <!-- เวลา Plank -->
+    <div id="timer">Plank Time: 0s</div>
+
+    <!-- ปุ่มควบคุม -->
+    <div class="controls">
+      <button id="startBtn">▶ Start</button>
+      <button id="stopBtn">⏹ Stop</button>
+      <button id="exitBtn">❌ Exit</button>
+    </div>
+
+    <!-- ปุ่มเลือกท่าออกกำลังกาย -->
+   <div class="exercise-buttons">
+  <button id="squat-btn"  class="exercise" data-ex="squat">🏋️‍♂️ Squat</button>
+  <button id="pushup-btn" class="exercise" data-ex="pushup">🤸 Push-up</button>
+  <button id="bicep-btn"  class="exercise" data-ex="bicep">💪 Bicep Curl</button>
+  <button id="plank-btn"  class="exercise" data-ex="plank">🧘 Plank</button>
+</div>
+    <div class="instruction-container">
+  <h2 id="pose-title">เลือกท่าออกกำลังกาย</h2>
+  <p id="exercise-description">เมื่อคุณเลือกท่า ระบบจะแสดงคำแนะนำที่นี่</p>
+  <img id="pose-image" src="" alt="" style="display:none; max-width:100%;">
+</div>
+<div class="instruction-box" id="instruction-box">
+  <h2 id="instruction-title"></h2>
+  <p id="instruction-description"></p>
+  <img id="instruction-image" src="" alt="Exercise Image" style="display:none;"/>
+</div>
+</div>
+</body>
+</html>
+
